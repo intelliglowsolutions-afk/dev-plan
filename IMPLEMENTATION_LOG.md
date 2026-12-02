@@ -52,7 +52,7 @@ Source documents:
 | Tenant isolation | ✅ **Verified end to end**: no context → 0 rows; per-tenant context → only that tenant; cross-tenant INSERT refused |
 | Test harness — canonical fixture, two tenants, injected clock | ✅ Built |
 | Database test suite (`npm run test:db`) | ✅ **All passing** (RLS coverage now includes the 14 attendance tables) |
-| Unit test suite — Vitest (`npm test`) | ✅ **355 tests passing** (10 SVG checks, 6 date and time formats, 28 attendance engine, 22 notifications incl. SMTP against a fake server, 16 leave rules, 25 payroll engine, 14 portal, 18 performance, 19 reports, 17 recruitment) |
+| Unit test suite — Vitest (`npm test`) | ✅ **387 tests passing** (2026-12-02) (10 SVG checks, 6 date and time formats, 28 attendance engine, 22 notifications incl. SMTP against a fake server, 16 leave rules, 25 payroll engine, 14 portal, 18 performance, 19 reports, 17 recruitment) |
 | Integration suite — app code vs real DB (`npm run test:integration`) | ✅ **333 tests passing** (20 leave, 26 payroll, 13 portal, 17 performance, 21 reports, 22 recruitment and onboarding) |
 | Typecheck (`npx tsc --noEmit`) | ✅ **clean** (run `next typegen` first when routes change) |
 | **Stack proven over HTTP** — `next dev`, Auth.js sign-in, forced change, revocation, scoping | ✅ 2026-09-28 |
@@ -320,6 +320,51 @@ gap.
 ---
 
 ## Session entries
+
+### 2026-12-02 — Session 77: "Modern blue" UI, after the owner's reference board; light and dark themes with a switch
+
+**Asked** — change the UI to something modern, using a supplied dashboard design as the reference
+(light grey canvas, white cards, one vivid blue, icon sidebar, figure cards, a bar chart, a leave list,
+an employee-status breakdown, an employee table), and have both a light and a dark mode.
+
+**Done** (skills per `C:\Dev\CLAUDE.md`: ui-ux-pro-max for type and contrast, impeccable in degraded
+mode — its engine download was not triggered)
+- **Tokens** (`globals.css`): cool canvas `#f4f5f8`, white surface, primary `#2563eb` in both themes,
+  `--accent`/`--accent-soft` for blue text and the current place, soft status pairs plus a violet
+  pair, `--track` for chart tracks. The halo and see-through ("glass") cards are gone; `--glass` is
+  kept as a name and now means the solid surface. Every pair measured (header comment).
+- **Themes**: `data-theme` on `<html>`, set before first paint by an inline script
+  (`src/components/shell/theme-script.ts`, the method in Next's "preventing flash" guide). Light /
+  Dark / System, kept in localStorage `hrm-theme`; System follows the device live. A one-press switch
+  in the top bar (admin, portal, operator) and the three-way choice in the user menu / portal sidebar.
+  `@custom-variant dark` makes `dark:` follow the choice.
+- **Type**: Plus Jakarta Sans (next/font, no package) replaces Geist Sans; Geist Mono stays.
+- **Shell**: 256px white sidebar; every top-level row has an icon; each module (Time, Leave, Pay, …)
+  is one row that opens to its pages and opens itself on the current page; "Main menu" / "Settings"
+  headings; a "My portal" card at the foot for people with both shells. Top bar: employee search
+  (submits to `/employees?q=`), theme switch, bell, avatar with name and role.
+- **Dashboard** (`dashboard/page.tsx`, `lib/dashboard/overview.ts`, `components/dashboard/panels.tsx`):
+  the report tiles restyled as figure cards (still report runs, FR-D unchanged; the as-of time has a
+  line of its own); attendance over the last 12 working days (share of those due in who came, %
+  printed on every bar, a screen-reader table); "Needs your attention"; recent leave (type, dates and
+  days — **not the reason**, which can be medical); workforce by employment type; upcoming holidays;
+  newest employees. Each panel reads with the viewer's own scope and is absent for SELF-only holders.
+- **Shared pieces**: cards 16px corners, table heads in sentence case, Active badge green, pending
+  leave amber, avatars with tinted initials, tabs underlined in blue, bell badge blue.
+
+**Decisions**
+- Primary stays `#2563eb` in dark too: white text needs it (a lighter blue falls to 3.7:1).
+- No-script visitors get the light theme (only `[data-theme="dark"]` is described, once).
+- The reference's "Daily meeting" card, language picker and messages icon were left out — nothing in
+  the system backs them. Its "Reason: …" line on leave was replaced by type and dates.
+
+**Verified** — `tsc` (no source errors), eslint on the changed files, unit 387/387. In the browser
+(dev database, Acme, hr@): dashboard in light and dark at 1440, 1280 and 375 wide, theme kept across
+a reload with no flash, sidebar groups, user menu, mobile drawer, employees list, portal home.
+Integration suite not run (no data-layer change outside the new read-only dashboard queries).
+
+**Next** — the portal's home cards still carry a coloured left edge from the old look; the rest of
+the screens took the new tokens but were not each reviewed by eye.
 
 ### 2026-11-05 — Session 76: company setup — the guided /setup page
 
