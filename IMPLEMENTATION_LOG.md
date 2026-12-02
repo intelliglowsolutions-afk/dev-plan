@@ -372,6 +372,11 @@ the live sign-in page in the new style; nginx still holds 80/443; vexalid.com 20
 redirecting to its sign-in as before. `hrm-app:483955da` is kept for rollback. Disk 90% (11 GB free);
 older hrm images (`deb39a43`, `hrm-tools:44d9e67a`, ~4.7 GB) could be removed.
 
+**Follow-up (owner):** the switch was too prominent, especially on the employee portal's home. It is
+gone from the admin and portal top bars and the portal sidebar; employees choose it under
+"Appearance" on the portal's More page, admins in the user menu. (The operator console's header keeps
+its one-press switch: it has no settings page.) Checked at phone and desktop width on the dev database.
+
 ### 2026-11-05 — Session 76: company setup — the guided /setup page
 
 **Asked** — a clear setup process for a new client: departments, employees and everything else.
