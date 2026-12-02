@@ -376,6 +376,8 @@ older hrm images (`deb39a43`, `hrm-tools:44d9e67a`, ~4.7 GB) could be removed.
 gone from the admin and portal top bars and the portal sidebar; employees choose it under
 "Appearance" on the portal's More page, admins in the user menu. (The operator console's header keeps
 its one-press switch: it has no settings page.) Checked at phone and desktop width on the dev database.
+Deployed at `fbcd2ec8` (backup `2026-12-02T0816Z` first; no migration): health ok, jobs passing,
+vexalid.com 200, acc.vexalid.com redirecting to its sign-in as before.
 
 ### 2026-11-05 — Session 76: company setup — the guided /setup page
 
