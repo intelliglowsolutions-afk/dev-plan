@@ -366,6 +366,12 @@ Integration suite not run (no data-layer change outside the new read-only dashbo
 **Next** — the portal's home cards still carry a coloured left edge from the old look; the rest of
 the screens took the new tokens but were not each reviewed by eye.
 
+**Deployed** to hr.vexalid.com at `7ceadca2` on the owner's go-ahead (backup `2026-12-02T0800Z` taken
+first; no migration; the tools step ran clean). After: `/api/health` ok on `7ceadca2`, jobs passing,
+the live sign-in page in the new style; nginx still holds 80/443; vexalid.com 200 and acc.vexalid.com
+redirecting to its sign-in as before. `hrm-app:483955da` is kept for rollback. Disk 90% (11 GB free);
+older hrm images (`deb39a43`, `hrm-tools:44d9e67a`, ~4.7 GB) could be removed.
+
 ### 2026-11-05 — Session 76: company setup — the guided /setup page
 
 **Asked** — a clear setup process for a new client: departments, employees and everything else.
